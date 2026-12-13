@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>History - IOC Portal</title></head>
+<body>
+  <h1>Investigation History</h1>
+  <p><a href="/">&larr; Back to search</a></p>
+
+  {% if investigations %}
+  <table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+      <th>Date</th>
+      <th>IOC</th>
+      <th>Type</th>
+      <th>Verdict</th>
+      <th>Score</th>
+      <th>Details</th>
+    </tr>
+    {% for inv in investigations %}
+    <tr>
+      <td>{{ inv.created_at|date:"d M Y, H:i" }}</td>
+      <td>{{ inv.ioc.value }}</td>
+      <td>{{ inv.ioc.get_ioc_type_display }}</td>
+      <td>{{ inv.get_verdict_display }}</td>
+      <td>{{ inv.risk_score }}</td>
+      <td><a href="{% url 'result' inv.id %}">View</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No investigations yet.</p>
+  {% endif %}
+</body>
+</html>

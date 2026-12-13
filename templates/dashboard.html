@@ -3,8 +3,7 @@
 <head><title>Dashboard - IOC Portal</title></head>
 <body>
   <h1>IOC Lookup Portal</h1>
-  <p>Welcome, {{ user.username }}! | <a href="/admin/">Admin</a></p>
-
+  <p>Welcome, {{ user.username }}! | <a href="/history/">History</a> | <a href="/admin/">Admin</a></p>
   <h2>Search an IOC</h2>
   <form method="post">
     {% csrf_token %}

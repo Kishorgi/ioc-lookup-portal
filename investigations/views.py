@@ -58,3 +58,14 @@ def result(request, inv_id):
         "result.html",
         {"inv": inv, "reasons": inv.reasoning.split("\n")},
     )
+    
+
+
+@login_required
+def history(request):
+    investigations = (
+        Investigation.objects.filter(user=request.user)
+        .select_related("ioc")
+        .order_by("-created_at")
+    )
+    return render(request, "history.html", {"investigations": investigations})
