@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard - IOC Portal</title></head>
+<body>
+  <h1>IOC Lookup Portal</h1>
+  <p>Welcome, {{ user.username }}! | <a href="/admin/">Admin</a></p>
+
+  <h2>Search an IOC</h2>
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="ioc" size="50"
+           placeholder="IP address, domain or file hash" required>
+    <button type="submit">Analyze</button>
+  </form>
+
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Result - IOC Portal</title></head>
+<body>
+  <h1>Analysis Result</h1>
+  <p><a href="/">&larr; Back to search</a></p>
+
+  <p><strong>IOC:</strong> {{ inv.ioc.value }} ({{ inv.ioc.get_ioc_type_display }})</p>
+  <p><strong>Verdict:</strong> {{ inv.get_verdict_display }}</p>
+  <p><strong>Risk score:</strong> {{ inv.risk_score }} / 100</p>
+
+  <h3>Why this verdict</h3>
+  <ul>
+    {% for r in reasons %}
+      <li>{{ r }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Sources checked</h3>
+  <ul>
+    {% for s in inv.sources.all %}
+      <li>{{ s.provider }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
