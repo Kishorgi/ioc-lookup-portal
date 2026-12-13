@@ -1,32 +1,44 @@
-<!DOCTYPE html>
-<html>
-<head><title>History - IOC Portal</title></head>
-<body>
+{% extends "base.html" %}
+{% block title %}History - IOC Portal{% endblock %}
+
+{% block content %}
   <h1>Investigation History</h1>
-  <p><a href="/">&larr; Back to search</a> | <a href="{% url 'export_csv' %}">Download CSV</a></p>
-  {% if investigations %}
-  <table border="1" cellpadding="8" cellspacing="0">
-    <tr>
-      <th>Date</th>
-      <th>IOC</th>
-      <th>Type</th>
-      <th>Verdict</th>
-      <th>Score</th>
-      <th>Details</th>
-    </tr>
-    {% for inv in investigations %}
-    <tr>
-      <td>{{ inv.created_at|date:"d M Y, H:i" }}</td>
-      <td>{{ inv.ioc.value }}</td>
-      <td>{{ inv.ioc.get_ioc_type_display }}</td>
-      <td>{{ inv.get_verdict_display }}</td>
-      <td>{{ inv.risk_score }}</td>
-      <td><a href="{% url 'result' inv.id %}">View</a></td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% else %}
-    <p>No investigations yet.</p>
-  {% endif %}
-</body>
-</html>
+  <p class="subtitle">Every indicator you have analyzed, newest first.</p>
+
+  <div class="toolbar">
+    <a href="/" class="btn">+ New search</a>
+    <a href="{% url 'export_csv' %}" class="btn btn-outline btn-download spacer">
+      <span class="spinner"></span><span class="label">Download CSV</span>
+    </a>
+  </div>
+
+  <div class="card table-wrap">
+    {% if investigations %}
+    <table>
+      <tr>
+        <th>Date</th>
+        <th>IOC</th>
+        <th>Type</th>
+        <th>Verdict</th>
+        <th>Score</th>
+        <th></th>
+      </tr>
+      {% for inv in investigations %}
+      <tr>
+        <td>{{ inv.created_at|date:"d M Y, H:i" }}</td>
+        <td class="mono">{{ inv.ioc.value }}</td>
+        <td>{{ inv.ioc.get_ioc_type_display }}</td>
+        <td><span class="badge badge-{{ inv.verdict }}">{{ inv.get_verdict_display }}</span></td>
+        <td>
+          <span class="mini-bar"><span class="score-fill fill-{{ inv.verdict }}" style="display:block;width:{{ inv.risk_score }}%"></span></span>
+          {{ inv.risk_score }}
+        </td>
+        <td><a href="{% url 'result' inv.id %}">View &rarr;</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <p class="empty">No investigations yet. Run your first search!</p>
+    {% endif %}
+  </div>
+{% endblock %}

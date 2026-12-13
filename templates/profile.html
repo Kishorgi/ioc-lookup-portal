@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}My Account - IOC Portal{% endblock %}
+
+{% block content %}
+  <h1>My Account</h1>
+  <p class="subtitle">Your details and activity.</p>
+
+  <div class="stats-grid">
+    <div class="card stat"><div class="stat-num">{{ stats.total }}</div><div class="stat-label">Total searches</div></div>
+    <div class="card stat"><div class="stat-num" style="color:var(--red)">{{ stats.malicious }}</div><div class="stat-label">Malicious</div></div>
+    <div class="card stat"><div class="stat-num" style="color:var(--amber)">{{ stats.suspicious }}</div><div class="stat-label">Suspicious</div></div>
+    <div class="card stat"><div class="stat-num" style="color:var(--green)">{{ stats.benign }}</div><div class="stat-label">Benign</div></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Profile details</h2>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      <label>Username
+        <input type="text" value="{{ user.username }}" disabled>
+      </label>
+      <label>First name
+        <input type="text" name="first_name" value="{{ user.first_name }}">
+      </label>
+      <label>Last name
+        <input type="text" name="last_name" value="{{ user.last_name }}">
+      </label>
+      <label>Email
+        <input type="email" name="email" value="{{ user.email }}">
+      </label>
+      <button type="submit" class="btn">Save changes</button>
+    </form>
+    {% if saved %}
+      <p style="color:var(--green); margin-top:12px;">Profile updated &#10003;</p>
+    {% endif %}
+    <p class="meta">Member since {{ user.date_joined|date:"d M Y" }}</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Security</h2>
+    <a href="{% url 'password_change' %}" class="btn btn-outline">Change password</a>
+  </div>
+{% endblock %}

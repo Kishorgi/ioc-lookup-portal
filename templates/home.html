@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}IOC Lookup Portal{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Know if an indicator is dangerous, in seconds.</h1>
+    <p class="subtitle">
+      Paste an IP address, domain or file hash. The portal checks three threat
+      intelligence sources and gives you one clear verdict, with the reasons.
+    </p>
+    <div class="hero-actions">
+      {% if user.is_authenticated %}
+        <a href="/search/" class="btn">Start searching</a>
+        <a href="/history/" class="btn btn-outline">View history</a>
+      {% else %}
+        <a href="{% url 'signup' %}" class="btn">Get started</a>
+        <a href="{% url 'login' %}" class="btn btn-outline">Log in</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="feature-grid">
+    <div class="card">
+      <h3>Three sources, one verdict</h3>
+      <p class="meta">AbuseIPDB, VirusTotal and AlienVault OTX are combined into a single risk score from 0 to 100.</p>
+    </div>
+    <div class="card">
+      <h3>Clear reasons</h3>
+      <p class="meta">Every verdict shows why it was given, so an analyst can check the logic instead of trusting a black box.</p>
+    </div>
+    <div class="card">
+      <h3>History and reports</h3>
+      <p class="meta">Past searches are saved to your account, and you can download them as CSV or as a PDF report.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="step-num">1</span><div><strong>Paste an indicator</strong><br><span class="meta">IP, domain or hash</span></div></div>
+      <div class="step"><span class="step-num">2</span><div><strong>Sources are checked</strong><br><span class="meta">Three services, in one request</span></div></div>
+      <div class="step"><span class="step-num">3</span><div><strong>Get a verdict</strong><br><span class="meta">Benign, Suspicious or Malicious</span></div></div>
+    </div>
+  </div>
+{% endblock %}

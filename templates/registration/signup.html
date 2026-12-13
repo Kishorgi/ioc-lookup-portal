@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sign up - IOC Portal{% endblock %}
+
+{% block content %}
+  <div class="login-wrap">
+    <div class="card">
+      <h1>Create account</h1>
+      <p class="subtitle">Sign up to start analyzing indicators.</p>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {{ form.username.errors }}
+
+        <label for="id_password1">Password</label>
+        {{ form.password1 }}
+        {{ form.password1.errors }}
+
+        <label for="id_password2">Confirm password</label>
+        {{ form.password2 }}
+        {{ form.password2.errors }}
+
+        <button type="submit" class="btn" style="width:100%;">Sign up</button>
+      </form>
+
+      <p class="meta" style="text-align:center;">
+        Already have an account? <a href="{% url 'login' %}">Log in</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

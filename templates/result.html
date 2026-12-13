@@ -1,25 +1,45 @@
-<!DOCTYPE html>
-<html>
-<head><title>Result - IOC Portal</title></head>
-<body>
-  <h1>Analysis Result</h1>
-  <p><a href="/">&larr; Back to search</a> | <a href="{% url 'export_pdf' inv.id %}">Download PDF report</a></p>
-  <p><strong>IOC:</strong> {{ inv.ioc.value }} ({{ inv.ioc.get_ioc_type_display }})</p>
-  <p><strong>Verdict:</strong> {{ inv.get_verdict_display }}</p>
-  <p><strong>Risk score:</strong> {{ inv.risk_score }} / 100</p>
+{% extends "base.html" %}
+{% block title %}Result - IOC Portal{% endblock %}
 
-  <h3>Why this verdict</h3>
-  <ul>
-    {% for r in reasons %}
-      <li>{{ r }}</li>
-    {% endfor %}
-  </ul>
+{% block content %}
+  <div class="toolbar">
+    <a href="/">&larr; New search</a>
+    <a href="{% url 'export_pdf' inv.id %}" class="btn btn-outline btn-download spacer">
+      <span class="spinner"></span><span class="label">Download PDF report</span>
+    </a>
+  </div>
 
-  <h3>Sources checked</h3>
-  <ul>
+  <div class="card">
+    <div class="result-head">
+      <span class="badge verdict-big badge-{{ inv.verdict }}">{{ inv.get_verdict_display }}</span>
+      <span class="ioc-value mono">{{ inv.ioc.value }}</span>
+    </div>
+    <p class="meta">
+      {{ inv.ioc.get_ioc_type_display }} &middot; analyzed {{ inv.created_at|date:"d M Y, H:i" }}
+    </p>
+
+    <div class="score-row">
+      <span class="score-num">{{ inv.risk_score }}</span>
+      <span class="score-max">/ 100 risk score</span>
+    </div>
+    <div class="score-bar">
+      <div class="score-fill fill-{{ inv.verdict }}" style="width: {{ inv.risk_score }}%"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Why this verdict</h2>
+    <ul class="reasons">
+      {% for r in reasons %}
+        <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;">Sources checked</h2>
     {% for s in inv.sources.all %}
-      <li>{{ s.provider }}</li>
+      <span class="source-chip">{{ s.provider }}</span>
     {% endfor %}
-  </ul>
-</body>
-</html>
+  </div>
+{% endblock %}

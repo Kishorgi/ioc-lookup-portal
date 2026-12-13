@@ -1,19 +1,59 @@
-<!DOCTYPE html>
-<html>
-<head><title>Dashboard - IOC Portal</title></head>
-<body>
-  <h1>IOC Lookup Portal</h1>
-  <p>Welcome, {{ user.username }}! | <a href="/history/">History</a> | <a href="/admin/">Admin</a></p>
-  <h2>Search an IOC</h2>
-  <form method="post">
-    {% csrf_token %}
-    <input type="text" name="ioc" size="50"
-           placeholder="IP address, domain or file hash" required>
-    <button type="submit">Analyze</button>
-  </form>
+{% extends "base.html" %}
+{% block title %}Search - IOC Portal{% endblock %}
 
-  {% if error %}
-    <p style="color: red;">{{ error }}</p>
-  {% endif %}
-</body>
-</html>
+{% block content %}
+  <h1>Threat Intelligence Lookup</h1>
+  <p class="subtitle">
+    Paste an IP address, domain or file hash to get a clear verdict, with reasons, in seconds.
+  </p>
+
+  <div class="card">
+    <form method="post" class="search-box">
+      {% csrf_token %}
+      <input type="text" name="ioc"
+             placeholder="e.g. 8.8.8.8, example.com or a SHA-256 hash" required autofocus>
+      <button type="submit" class="btn">Analyze</button>
+    </form>
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+  </div>
+
+    <div class="sources-title">
+    <h2>Intelligence sources</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="sources-grid">
+    <div class="source-card">
+      <span class="live">Connected</span>
+      <div class="source-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      </div>
+      <h3>AbuseIPDB</h3>
+      <p>Community abuse reports and a confidence score for IP addresses.</p>
+      <div class="tags"><span class="tag">IP</span></div>
+    </div>
+
+    <div class="source-card">
+      <span class="live">Connected</span>
+      <div class="source-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg>
+      </div>
+      <h3>VirusTotal</h3>
+      <p>Verdicts from many antivirus and security engines in one scan.</p>
+      <div class="tags"><span class="tag">IP</span><span class="tag">Domain</span><span class="tag">Hash</span></div>
+    </div>
+
+    <div class="source-card">
+      <span class="live">Connected</span>
+      <div class="source-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+      </div>
+      <h3>AlienVault OTX</h3>
+      <p>Threat reports shared by the global security community.</p>
+      <div class="tags"><span class="tag">IP</span><span class="tag">Domain</span><span class="tag">Hash</span></div>
+    </div>
+  </div>
+  </div>
+{% endblock %}

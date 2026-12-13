@@ -138,3 +138,29 @@ def export_pdf(request, inv_id):
 
     p.save()
     return response
+
+
+@login_required
+def profile(request):
+    saved = False
+    if request.method == "POST":
+        u = request.user
+        u.first_name = request.POST.get("first_name", "").strip()
+        u.last_name = request.POST.get("last_name", "").strip()
+        u.email = request.POST.get("email", "").strip()
+        u.save()
+        saved = True
+
+    qs = Investigation.objects.filter(user=request.user)
+    stats = {
+        "total": qs.count(),
+        "malicious": qs.filter(verdict="malicious").count(),
+        "suspicious": qs.filter(verdict="suspicious").count(),
+        "benign": qs.filter(verdict="benign").count(),
+    }
+    return render(request, "profile.html", {"stats": stats, "saved": saved})
+
+
+
+def home(request):
+    return render(request, "home.html")
