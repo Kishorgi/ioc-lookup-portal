@@ -1,3 +1,4 @@
 from django.contrib import admin
+from .models import IOC, Investigation, SourceResult
 
-# Register your models here.
+admin.site.register([IOC, Investigation, SourceResult])
