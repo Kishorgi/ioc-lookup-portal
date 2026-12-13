@@ -3,8 +3,7 @@
 <head><title>Result - IOC Portal</title></head>
 <body>
   <h1>Analysis Result</h1>
-  <p><a href="/">&larr; Back to search</a></p>
-
+  <p><a href="/">&larr; Back to search</a> | <a href="{% url 'export_pdf' inv.id %}">Download PDF report</a></p>
   <p><strong>IOC:</strong> {{ inv.ioc.value }} ({{ inv.ioc.get_ioc_type_display }})</p>
   <p><strong>Verdict:</strong> {{ inv.get_verdict_display }}</p>
   <p><strong>Risk score:</strong> {{ inv.risk_score }} / 100</p>

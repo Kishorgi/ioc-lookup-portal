@@ -1,9 +1,4 @@
 from django.contrib import admin
-from django.urls import path, include
-from investigations import views
+from .models import IOC, Investigation, SourceResult
 
-urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("accounts/", include("django.contrib.auth.urls")),
-    path("", views.dashboard, name="dashboard"),
-]
+admin.site.register([IOC, Investigation, SourceResult])
